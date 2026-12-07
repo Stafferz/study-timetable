@@ -1,5 +1,10 @@
 const get = id => document.getElementById(id);
 const weeks = schedule.weeks;
+const periods = [
+  ["8:30", "10:05"], ["10:15", "11:50"], ["12:20", "13:55"],
+  ["14:05", "15:40"], ["15:50", "17:25"], ["18:00", "19:30"],
+  ["19:40", "21:10"]
+];
 const today = new Date();
 const dateKey = today.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit",timeZone:"Europe/Moscow"});
 let wi = Math.max(0,weeks.findIndex(w => w.days.some(d => d.date === dateKey)));
@@ -30,10 +35,16 @@ function render() {
   for(const l of lessons) {
     const card=node("article","","card");
     const detail=node("div","");
-    const [subject,...rest]=l.text.split(",");
+    const explicit = l.text.match(/,\s*(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})/);
+    const description = explicit ? l.text.replace(explicit[0], "") : l.text;
+    const [subject,...rest]=description.split(",");
     detail.append(node("h3",subject));
     if(rest.length) detail.append(node("p",rest.join(",").trim(),"detail"));
-    card.append(node("div",l.start===l.end?"Пара "+l.start:"Пары "+l.start+"–"+l.end,"slot"),detail);
+    const slot = node("div", l.start===l.end ? "Пара "+l.start : "Пары "+l.start+"–"+l.end, "slot");
+    const start = explicit ? explicit[1] : periods[l.start-1]?.[0];
+    const end = explicit ? explicit[2] : periods[l.end-1]?.[1];
+    if(start && end) slot.append(node("small", start+"–"+end, "period-time"));
+    card.append(slot, detail);
     list.append(card);
   }
   if(!lessons.length) list.append(node("p","В расписании на этот день занятий не указано.","empty"));

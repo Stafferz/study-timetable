@@ -30,8 +30,9 @@ button[aria-pressed=true] small { color: #34461e }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
 .heading { margin: 15px 0 8px }
 h2 { font: normal clamp(25px,4vw,36px) Georgia,serif; margin: 0 }
-.card { display: grid; grid-template-columns: 85px 1fr; gap: 18px; background: var(--surface); border: 1px solid var(--line); padding: 11px 15px; border-radius: 12px; margin-bottom: 6px }
+.card { display: grid; grid-template-columns: minmax(96px,max-content) minmax(0,1fr); gap: 18px; background: var(--surface); border: 1px solid var(--line); padding: 11px 15px; border-radius: 12px; margin-bottom: 6px }
 .slot { white-space: nowrap; padding-right: 6px; color: var(--accent); font-weight: 700; border-right: 2px solid #536e42 }
+.period-time { display: block; color: var(--muted); font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums }
 h3 { margin: 0; font-size: 19px }
 .detail { margin: 3px 0 0; color: var(--muted) }
 .empty, footer { color: var(--muted) }
