@@ -14,10 +14,9 @@ weeks.forEach((w,i) => get("week").add(new Option(w.days[0].date+" — "+w.days.
 get("week").value=wi;
 function render() {
   const w=weeks[wi], d=w.days[di], group=get("group").value;
-  get("module").textContent=w.title;
   get("days").replaceChildren(...w.days.map((item,i) => {
     const b=node("button","");
-    b.append(node("strong",item.day.slice(0,3)),node("small",item.date));
+    b.append(node("strong",item.day),node("small",item.date));
     b.setAttribute("aria-label",item.day+" "+item.date);
     b.setAttribute("aria-pressed",i===di);
     b.onclick=()=>{di=i;render();get("days").children[i].focus()};
