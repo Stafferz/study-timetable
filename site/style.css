@@ -11,41 +11,53 @@
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 "Segoe UI", Arial, sans-serif }
 header, main { max-width: 1120px; margin: auto; padding: 0 36px }
 header, .hero, .heading { display: flex; align-items: center; justify-content: space-between; gap: 18px }
-header { min-height: 76px; border-bottom: 1px solid var(--line) }
+header { min-height: 56px; border-bottom: 1px solid var(--line) }
 .brand { font-weight: 750 }
 .brand b { display: inline-grid; place-items: center; background: var(--accent); color: #172310; border-radius: 10px; width: 36px; height: 36px; margin-right: 8px; font-size: 23px }
 a { color: var(--accent); font-size: 14px; text-underline-offset: 3px }
-.hero { background: linear-gradient(110deg,#223728,#1b2821); border: 1px solid var(--line); border-radius: 24px; padding: 35px; margin: 32px 0 20px }
-h1 { font: normal clamp(32px,5vw,62px)/1.1 Georgia,serif; margin: 8px 0 }
+.hero { background: linear-gradient(110deg,#223728,#1b2821); border: 1px solid var(--line); border-radius: 24px; padding: 18px 22px; margin: 16px 0 12px }
+h1 { font: normal clamp(28px,4vw,46px)/1.1 Georgia,serif; margin: 0 }
 label { display: grid; gap: 4px; font-size: 13px; font-weight: 650; color: var(--muted) }
 select, button { font: inherit; cursor: pointer; color: var(--text); border: 1px solid var(--line); background: var(--surface) }
 select { border-radius: 9px; padding: 9px }
 nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 7px }
-button { border-radius: 13px; padding: 12px; text-align: left }
+button { border-radius: 13px; padding: 7px 12px; text-align: left }
 button strong, button small { display: block }
 button small { color: var(--muted) }
 button:hover, select:hover { border-color: #84ae65 }
 button[aria-pressed=true] { background: var(--accent); color: #172310; border-color: var(--accent) }
 button[aria-pressed=true] small { color: #34461e }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
-.heading { margin: 28px 0 15px }
+.heading { margin: 15px 0 8px }
 h2 { font: normal clamp(25px,4vw,36px) Georgia,serif; margin: 0 }
-.card { display: grid; grid-template-columns: 85px 1fr; gap: 18px; background: var(--surface); border: 1px solid var(--line); padding: 20px; border-radius: 15px; margin-bottom: 9px }
+.card { display: grid; grid-template-columns: 85px 1fr; gap: 18px; background: var(--surface); border: 1px solid var(--line); padding: 11px 15px; border-radius: 12px; margin-bottom: 6px }
 .slot { color: var(--accent); font-weight: 700; border-right: 2px solid #536e42 }
 h3 { margin: 0; font-size: 19px }
 .detail { margin: 3px 0 0; color: var(--muted) }
 .empty, footer { color: var(--muted) }
-footer { margin: 28px 0; font-size: 13px }
-.note { font-weight: 600; color: var(--accent) }
+footer { margin: 16px 0; font-size: 13px }
+.note { margin: 4px 0 6px; font-weight: 600; color: var(--accent) }
+
 @media(max-width:650px) {
-  header, main { padding: 0 15px }
-  header { min-height: 60px }
+  body { font-size: 15px; line-height: 1.35 }
+  header, main { padding: 0 10px }
+  header { min-height: 40px; gap: 6px }
   .brand { font-size: 14px }
-  .brand b { width: 26px; height: 26px; font-size: 18px; margin-right: 3px }
+  .brand b { width: 23px; height: 23px; font-size: 16px; margin-right: 3px }
   header a { font-size: 12px }
-  .hero { align-items: stretch; flex-direction: column; margin: 18px 0; padding: 22px; border-radius: 18px }
-  button { padding: 8px 10px }
-  .card { grid-template-columns: 62px 1fr; gap: 12px; padding: 15px }
-  .heading { gap: 7px }
-  h3 { font-size: 17px }
+  .hero { gap: 8px; margin: 8px 0; padding: 9px 12px; border-radius: 12px }
+  h1 { font-size: clamp(20px,5vw,28px) }
+  label { font-size: 12px; gap: 2px }
+  select { padding: 5px; min-height: 30px }
+  nav { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px }
+  button { font-size: 13px; padding: 5px; line-height: 1.2; min-height: 40px; border-radius: 8px }
+  .heading { margin: 10px 0 5px; gap: 5px }
+  h2 { font-size: clamp(19px,5vw,26px) }
+  .card { grid-template-columns: 63px minmax(0,1fr); gap: 9px; padding: 8px 10px; margin-bottom: 4px }
+  h3 { font-size: 16px }
+  .detail { margin-top: 2px; font-size: 14px }
+  footer { margin: 10px 0; font-size: 12px }
+}
+@media(max-width:350px) {
+  nav { grid-template-columns: repeat(2,minmax(0,1fr)) }
 }
