@@ -31,7 +31,7 @@ button[aria-pressed=true] small { color: #34461e }
 .heading { margin: 15px 0 8px }
 h2 { font: normal clamp(25px,4vw,36px) Georgia,serif; margin: 0 }
 .card { display: grid; grid-template-columns: 85px 1fr; gap: 18px; background: var(--surface); border: 1px solid var(--line); padding: 11px 15px; border-radius: 12px; margin-bottom: 6px }
-.slot { color: var(--accent); font-weight: 700; border-right: 2px solid #536e42 }
+.slot { white-space: nowrap; padding-right: 6px; color: var(--accent); font-weight: 700; border-right: 2px solid #536e42 }
 h3 { margin: 0; font-size: 19px }
 .detail { margin: 3px 0 0; color: var(--muted) }
 .empty, footer { color: var(--muted) }
@@ -53,7 +53,7 @@ footer { margin: 16px 0; font-size: 13px }
   button { font-size: 13px; padding: 5px; line-height: 1.2; min-height: 40px; border-radius: 8px }
   .heading { margin: 10px 0 5px; gap: 5px }
   h2 { font-size: clamp(19px,5vw,26px) }
-  .card { grid-template-columns: 63px minmax(0,1fr); gap: 9px; padding: 8px 10px; margin-bottom: 4px }
+  .card { grid-template-columns: max-content minmax(0,1fr); gap: 9px; padding: 8px 10px; margin-bottom: 4px }
   h3 { font-size: 16px }
   .detail { margin-top: 2px; font-size: 14px }
   footer { margin: 10px 0; font-size: 12px }

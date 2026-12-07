@@ -25,7 +25,7 @@ function render() {
   get("title").textContent=d.day+", "+d.date;
   const list=get("list");
   list.replaceChildren();
-  if(d.note) list.append(node("p",d.note.replace(/(?<![А-ЯЁа-яё])ВУЦ(?![А-ЯЁа-яё])/giu, "Вуцники в вуц"),"note"));
+  if(d.note) list.append(node("p",d.note,"note"));
   const lessons=d.lessons.filter(l => group==="Все" || !/\(([АБ])\)/.test(l.text) || l.text.includes("("+group+")"));
   for(const l of lessons) {
     const card=node("article","","card");
