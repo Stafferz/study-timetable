@@ -5,11 +5,25 @@ const periods = [
   ["14:05", "15:40"], ["15:50", "17:25"], ["18:00", "19:30"],
   ["19:40", "21:10"]
 ];
-const today = new Date();
-const dateKey = today.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit",timeZone:"Europe/Moscow"});
+const today = new Date(new Date().toLocaleDateString("sv-SE", {timeZone: "Europe/Moscow"}) + "T00:00:00Z");
+const year = today.getUTCFullYear();
+const weekdays = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
+
+function calendarDate(day) {
+  const [date, month] = day.date.split(".").map(Number);
+  // The sheet omits the year. Its weekday distinguishes adjacent academic years.
+  const candidates = [year - 1, year, year + 1].map(y => new Date(Date.UTC(y, month - 1, date)));
+  const byDistance = candidates.sort((a, b) => Math.abs(a - today) - Math.abs(b - today));
+  return byDistance.find(d => weekdays[d.getUTCDay()] === day.day.toLowerCase()) ?? byDistance[0];
+}
+
+const daysByDate = weeks.flatMap(w => w.days).map(day => ({day, when: calendarDate(day)}))
+  .sort((a, b) => a.when - b.when);
 const requestedDate = new URLSearchParams(location.search).get("day");
-const hasDate = date => weeks.some(w => w.days.some(d => d.date === date));
-const selectedDate = requestedDate && hasDate(requestedDate) ? requestedDate : dateKey;
+const initial = daysByDate.find(entry => entry.day.date === requestedDate)
+  ?? daysByDate.find(entry => entry.when >= today)
+  ?? daysByDate.at(-1);
+const selectedDate = initial.day.date;
 let wi = Math.max(0,weeks.findIndex(w => w.days.some(d => d.date === selectedDate)));
 let di = Math.max(0,weeks[wi].days.findIndex(d => d.date === selectedDate));
 
