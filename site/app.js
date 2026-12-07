@@ -5,7 +5,10 @@ const periods = [
   ["14:05", "15:40"], ["15:50", "17:25"], ["18:00", "19:30"],
   ["19:40", "21:10"]
 ];
-const today = new Date(new Date().toLocaleDateString("sv-SE", {timeZone: "Europe/Moscow"}) + "T00:00:00Z");
+function moscowDate() {
+  return new Date(new Date().toLocaleDateString("sv-SE", {timeZone: "Europe/Moscow"}) + "T00:00:00Z");
+}
+const today = moscowDate();
 const year = today.getUTCFullYear();
 const weekdays = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
 
@@ -43,8 +46,9 @@ function node(tag,text,cls) {
   return el;
 }
 weeks.forEach((w,i) => get("week").add(new Option(w.days[0].date+" — "+w.days.at(-1).date,i)));
-get("week").value=wi;
+
 function render() {
+  get("week").value=wi;
   const w=weeks[wi], d=w.days[di], group=get("group").value;
   get("days").replaceChildren(...w.days.map((item,i) => {
     const b=node("button","");
@@ -77,6 +81,32 @@ function render() {
   if(!lessons.length) list.append(node("p","В расписании на этот день занятий не указано.","empty"));
 }
 get("week").onchange=e=>selectDay(Number(e.target.value),0);
-get("group").onchange=render;
+const groupControl = get("group");
+const groupKey = "study-timetable.subgroup";
+try {
+  const saved = localStorage.getItem(groupKey);
+  if ([...groupControl.options].some(option => option.value === saved)) groupControl.value = saved;
+} catch { /* Storage can be disabled in the browser. */ }
+groupControl.onchange = () => {
+  try { localStorage.setItem(groupKey, groupControl.value); } catch { /* Keep filtering in this tab. */ }
+  render();
+};
+
+function updateTodayButton() {
+  const now = moscowDate().getTime();
+  const entry = daysByDate.find(item => item.when.getTime() === now);
+  get("today").disabled = !entry;
+  get("today").title = entry ? "" : "На сегодня расписания нет";
+  return entry;
+}
+get("today").onclick = () => {
+  const entry = updateTodayButton();
+  if (!entry) return;
+  const index = weeks.findIndex(week => week.days.includes(entry.day));
+  selectDay(index, weeks[index].days.indexOf(entry.day));
+};
+updateTodayButton();
+window.addEventListener("focus", updateTodayButton);
+setInterval(updateTodayButton, 60000);
 get("stamp").textContent="Данные из Google Таблиц · Обновлено "+new Date(schedule.updated).toLocaleString("ru-RU",{timeZone:"Europe/Moscow",dateStyle:"short",timeStyle:"short"})+" МСК";
 render();
