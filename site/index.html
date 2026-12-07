@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101613"><title>Расписание занятий</title><link rel="stylesheet" href="style.css">
-<header><div class="brand"><b aria-hidden="true">▦</b> Учебное расписание</div><a href="https://docs.google.com/spreadsheets/d/1pmVWxlGv7k9IPcgmd1t8Z-TTpRMy4eYpMHAQLhXxp7c/edit?gid=728211307#gid=728211307">Исходная таблица ↗</a></header>
+<script>
+const themeKey = "study-timetable.theme";
+try {
+  const savedTheme = localStorage.getItem(themeKey);
+  if (["green", "purple", "blue", "red"].includes(savedTheme)) document.documentElement.dataset.theme = savedTheme;
+} catch { /* The default palette also works without storage. */ }
+</script>
+<header><div class="brand"><b aria-hidden="true">▦</b> Учебное расписание</div><div class="header-tools"><select id="theme" aria-label="Цветовая тема" title="Цветовая тема"><option value="green">Зелёная</option><option value="purple">Фиолетовая</option><option value="blue">Голубая</option><option value="red">Красная</option></select><a href="https://docs.google.com/spreadsheets/d/1pmVWxlGv7k9IPcgmd1t8Z-TTpRMy4eYpMHAQLhXxp7c/edit?gid=728211307#gid=728211307">Исходная таблица ↗</a></div></header>
 <main><section class="hero"><h1>Расписание занятий</h1><div class="week-tools"><button type="button" id="today">Текущий день</button><label>Учебная неделя<select id="week"></select></label></div></section>
 <nav id="days" aria-label="Дни недели"></nav><section class="heading"><h2 id="title"></h2><label>Подгруппа<select id="group"><option>Все</option><option>А</option><option>Б</option></select></label></section><div id="list" aria-live="polite"></div><footer id="stamp"></footer></main>
 <script src="data.js"></script><script src="app.js"></script></html>

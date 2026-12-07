@@ -1,4 +1,17 @@
 const get = id => document.getElementById(id);
+const themeControl = get("theme");
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+}
+themeControl.value = document.documentElement.dataset.theme || "green";
+applyTheme(themeControl.value);
+themeControl.onchange = () => {
+  applyTheme(themeControl.value);
+  try { localStorage.setItem(themeKey, themeControl.value); } catch { /* Keep the theme in this tab. */ }
+};
+
 const weeks = schedule.weeks;
 const periods = [
   ["8:30", "10:05"], ["10:15", "11:50"], ["12:20", "13:55"],
