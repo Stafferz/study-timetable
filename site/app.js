@@ -12,7 +12,7 @@ themeControl.onchange = () => {
   try { localStorage.setItem(themeKey, themeControl.value); } catch { /* Keep the theme in this tab. */ }
 };
 
-const weeks = schedule.weeks;
+let weeks, daysByDate, wi, di;
 const periods = [
   ["8:30", "10:05"], ["10:15", "11:50"], ["12:20", "13:55"],
   ["14:05", "15:40"], ["15:50", "17:25"], ["18:00", "19:30"],
@@ -21,11 +21,11 @@ const periods = [
 function moscowDate() {
   return new Date(new Date().toLocaleDateString("sv-SE", {timeZone: "Europe/Moscow"}) + "T00:00:00Z");
 }
-const today = moscowDate();
-const year = today.getUTCFullYear();
+
 const weekdays = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
 
-function calendarDate(day) {
+function calendarDate(day, today) {
+  const year = today.getUTCFullYear();
   const [date, month] = day.date.split(".").map(Number);
   // The sheet omits the year. Its weekday distinguishes adjacent academic years.
   const candidates = [year - 1, year, year + 1].map(y => new Date(Date.UTC(y, month - 1, date)));
@@ -33,15 +33,23 @@ function calendarDate(day) {
   return byDistance.find(d => weekdays[d.getUTCDay()] === day.day.toLowerCase()) ?? byDistance[0];
 }
 
-const daysByDate = weeks.flatMap(w => w.days).map(day => ({day, when: calendarDate(day)}))
-  .sort((a, b) => a.when - b.when);
-const requestedDate = new URLSearchParams(location.search).get("day");
-const initial = daysByDate.find(entry => entry.day.date === requestedDate)
-  ?? daysByDate.find(entry => entry.when >= today)
-  ?? daysByDate.at(-1);
-const selectedDate = initial.day.date;
-let wi = Math.max(0,weeks.findIndex(w => w.days.some(d => d.date === selectedDate)));
-let di = Math.max(0,weeks[wi].days.findIndex(d => d.date === selectedDate));
+function loadWeeks(nextWeeks) {
+  const today = moscowDate();
+  weeks = nextWeeks;
+  daysByDate = weeks.flatMap(w => w.days).map(day => ({day, when: calendarDate(day, today)}))
+    .sort((a, b) => a.when - b.when);
+  const requestedDate = new URLSearchParams(location.search).get("day");
+  const initial = daysByDate.find(entry => entry.day.date === requestedDate)
+    ?? daysByDate.find(entry => entry.when >= today)
+    ?? daysByDate.at(-1);
+  const selectedDate = initial.day.date;
+  wi = Math.max(0,weeks.findIndex(w => w.days.some(d => d.date === selectedDate)));
+  di = Math.max(0,weeks[wi].days.findIndex(d => d.date === selectedDate));
+  get("week").replaceChildren();
+  weeks.forEach((w,i) => get("week").add(new Option(w.days[0].date+" — "+w.days.at(-1).date,i)));
+  updateTodayButton();
+  render();
+}
 
 function selectDay(weekIndex, dayIndex) {
   wi = weekIndex;
@@ -58,7 +66,7 @@ function node(tag,text,cls) {
   if(cls) el.className=cls;
   return el;
 }
-weeks.forEach((w,i) => get("week").add(new Option(w.days[0].date+" — "+w.days.at(-1).date,i)));
+
 
 function render() {
   get("week").value=wi;
@@ -118,8 +126,12 @@ get("today").onclick = () => {
   const index = weeks.findIndex(week => week.days.includes(entry.day));
   selectDay(index, weeks[index].days.indexOf(entry.day));
 };
-updateTodayButton();
 window.addEventListener("focus", updateTodayButton);
 setInterval(updateTodayButton, 60000);
-get("stamp").textContent="Данные из Google Таблиц · Обновлено "+new Date(schedule.updated).toLocaleString("ru-RU",{timeZone:"Europe/Moscow",dateStyle:"short",timeStyle:"short"})+" МСК";
-render();
+loadWeeks(snapshot.weeks);
+showStamp("Google Таблицы");
+refreshSchedule();
+setInterval(refreshSchedule, 30000);
+window.addEventListener("focus", refreshSchedule);
+window.addEventListener("online", refreshSchedule);
+document.addEventListener("visibilitychange", refreshSchedule);

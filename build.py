@@ -5,7 +5,7 @@ source = Path("site")
 page = (source / "index.html").read_text(encoding="utf-8")
 css = (source / "style.css").read_text(encoding="utf-8")
 page = page.replace('<link rel="stylesheet" href="style.css">', f"<style>{css}</style>")
-for name in ("data.js", "app.js"):
+for name in ("data.js", "live.js", "app.js"):
     code = (source / name).read_text(encoding="utf-8")
     if name == "data.js":
         code = code.replace("<", r"\u003c")
